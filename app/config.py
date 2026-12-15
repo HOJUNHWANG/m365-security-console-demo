@@ -28,6 +28,8 @@ class Settings(BaseSettings):
 
     device_retiring: str = ""
 
+    guest_keep: str = ""
+
     model_config = SettingsConfigDict(env_file=ENV_PATH, env_file_encoding="utf-8", extra="ignore")
 
 

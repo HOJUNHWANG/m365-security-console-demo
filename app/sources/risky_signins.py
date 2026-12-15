@@ -18,7 +18,8 @@ MULTI_IP_THRESHOLD = 3
 _BETA = "https://graph.microsoft.com/beta"
 _NI_PREDICATE = "signInEventTypes/any(t: t ne 'interactiveUser')"
 NI_WINDOW_HOURS = 12
-NI_MAX_RECORDS = 2000
+NI_MAX_RECORDS = 5000
+NI_GAP_WARN_MINUTES = 30
 NI_MAX_PROBE = 25
 NI_PROBE_CONCURRENCY = 6
 PROBE_TTL_MIN = float(os.environ.get("SIGNIN_PROBE_TTL_MIN", "60"))
@@ -116,6 +117,15 @@ def _ua_family(browser: str | None, os_: str | None) -> str:
     return f"{fam(browser)}|{fam(os_)}".strip("|")
 
 
+def coverage_gap_minutes(truncated: bool, window_start: str, coverage_from: str | None) -> float:
+    if not truncated:
+        return 0.0
+    if not coverage_from or coverage_from <= window_start:
+        return 0.0 if coverage_from else NI_WINDOW_HOURS * 60.0
+    gap = _mins_between(window_start, coverage_from)
+    return NI_WINDOW_HOURS * 60.0 if gap is None else round(gap, 1)
+
+
 def _mins_between(a: str, b: str) -> float | None:
     try:
         ta = datetime.fromisoformat((a or "").replace("Z", "+00:00"))
@@ -199,6 +209,7 @@ def _actor(r: dict) -> tuple[str, str]:
 
 async def _noninteractive_pass(interactive: list) -> dict:
     try:
+        window_start = _iso(_now() - timedelta(hours=NI_WINDOW_HOURS))
         records, truncated = await _fetch_noninteractive()
     except Exception as e:
         return {"available": False,
@@ -320,7 +331,10 @@ async def _noninteractive_pass(interactive: list) -> dict:
         "windowHours": NI_WINDOW_HOURS,
         "recordCount": len(records),
         "truncated": truncated,
-        "coverageFrom": min((r.get("createdDateTime") or "" for r in records), default=None),
+        "coverageFrom": (cov := min((r.get("createdDateTime") or "" for r in records), default=None)),
+        "windowStart": window_start,
+        "coverageGapMinutes": coverage_gap_minutes(truncated, window_start, cov),
+        "gapWarnMinutes": NI_GAP_WARN_MINUTES,
         "blockCount": len(records),
         "accountCount": len(accounts),
         "stuckCount": len(stuck),

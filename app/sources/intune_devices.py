@@ -3,6 +3,7 @@ from collections import Counter
 from pathlib import Path
 
 from ..graph_client import graph_get
+from . import windows_updates
 
 _BETA = "https://graph.microsoft.com/beta"
 
@@ -205,6 +206,7 @@ async def fetch() -> dict:
         "compliancePolicies": comp_policies,
         "devices": rows,
         "truncated": truncated,
+        "updates": windows_updates.summarize(devices),
     }
 
 

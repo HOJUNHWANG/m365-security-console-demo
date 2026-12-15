@@ -128,8 +128,9 @@ def build(results: list[dict], ol: dict | None, now: datetime | None = None) -> 
                      "extPerHour": (pol or {}).get("extPerHour"), "last24h": 0, "ext24h": 0, "last1h": 0,
                      "extPeak1h": 0, "max30": 0, "max30Day": None, "activeDays": 0, "blocked": True,
                      "pct24": None, "extPct1h": None, "max30Pct": None, "level": "blocked"})
-    order = {"blocked": 0, "high": 1, "warn": 2, "history": 3, "ok": 4}
-    rows.sort(key=lambda x: (order[x["level"]], -(x["pct24"] or 0), -(x["max30Pct"] or 0)))
+    order = {"blocked": 0, "high": 1, "warn": 2, "history": 3, "ok": 3}
+    rows.sort(key=lambda x: (order[x["level"]], -(x["pct24"] or 0), -x["last24h"], -(x["max30Pct"] or 0)))
+    shown = rows[:ROWS] + [x for x in rows[ROWS:] if x["level"] != "ok"]
     counts = {k: sum(1 for x in rows if x["level"] == k) for k in ("blocked", "high", "warn", "history")}
     return {
         "available": True,
@@ -139,7 +140,7 @@ def build(results: list[dict], ol: dict | None, now: datetime | None = None) -> 
         "groupRulesUnresolved": group_rules,
         "warnPct": int(WARN * 100),
         "counts": counts,
-        "rows": rows[:ROWS],
+        "rows": shown,
         "rowsTotal": len(rows),
         "blockedDetail": list(blocked.values()),
         "measuredAt": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),

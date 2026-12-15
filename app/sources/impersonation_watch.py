@@ -130,13 +130,18 @@ class _Index:
         return out
 
 
+def is_system_sender(addr: str) -> bool:
+    lp = str(addr or "").split("@", 1)[0].lower()
+    return lp == "postmaster" or lp.startswith("microsoftexchange")
+
+
 def _aggregate(state: dict, own: list):
     days = sorted((state or {}).get("days", {}).keys())
     agg = {}
 
     def slot(reg):
         return agg.setdefault(reg, {"in": 0, "st": Counter(), "r": set(), "s": set(), "lp": set(), "sub": [], "f": None,
-                                    "l": None, "out": 0, "auto": 0, "staff": set(), "of": None, "ol": None, "hosts": set()})
+                                    "l": None, "out": 0, "auto": 0, "sys": 0, "staff": set(), "of": None, "ol": None, "hosts": set()})
 
     def is_own(dom):
         return any(dom == o or dom.endswith("." + o) for o in own)
@@ -163,12 +168,20 @@ def _aggregate(state: dict, own: list):
                 continue
             a = slot(registrable(dom))
             a["hosts"].add(dom)
-            a["out"] += int(v.get("n") or 0)
+            n = int(v.get("n") or 0)
+            staff = [x for x in (v.get("s") or []) if not is_system_sender(x)]
+            sysn = int(v.get("sys") or 0)
+            if "sys" not in v and len(staff) < len(v.get("s") or []):
+                old = n if not staff else min(1, n)
+                n -= old
+                sysn += old
+            a["sys"] += sysn
+            a["out"] += n
             a["auto"] += int(v.get("auto") or 0)
-            if not int(v.get("n") or 0):
+            if not n:
                 continue
             a["lp"].update(x.split("@", 1)[0].lower() for x in (v.get("to") or []) if "@" in x)
-            a["staff"].update(v.get("s") or [])
+            a["staff"].update(staff)
             a["of"] = min(x for x in (a["of"], v.get("f") or day) if x)
             a["ol"] = max(x for x in (a["ol"], v.get("l") or day) if x)
     return days, agg

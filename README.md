@@ -40,7 +40,7 @@ probe behind that gate simply fails, the control never renders, and the panel sa
 |---|---|
 | Overview | What needs attention right now, and is the posture trending up or down |
 | Identity & access | Who holds privilege, who has no MFA, which guests are dormant, when app credentials expire |
-| Devices | Does each enrolled device have one identity that Conditional Access can see |
+| Devices | Does each enrolled device have one identity that Conditional Access can see, and is each Windows device on this month's security update (Hotpatch builds counted as current) |
 | Browser claims | Is a device claim present in browser sign-ins — the precondition for device-based CA |
 | Threats & alerts | Incidents, alerts, attack-simulation results |
 | Email threats | Delivered-threat hunting, sender patterns, ZAP outcomes, risky link clicks |
@@ -148,7 +148,8 @@ Two processes, one file between them, and no database anywhere:
                       │   │  data/graph_history.json   (trend points)│
                       │   └───────────────┬──────────────────────────┘
                       │      /api/summary │  serves the CACHED snapshot instantly
-                      │      ?live=1      │  forces a fresh collection (~30–75 s)
+                      │ POST /api/collect │  starts a collection in the background;
+                      │                   │  the page polls /api/collect-status
                       │      /api/health  │  built per request, never stored
                       │                   ▼
                       │        index.html — ONE fetch, vanilla JS, no build step
@@ -337,6 +338,7 @@ you will keep seeing stale `403`s.
 ```bash
 node tests/demo_render_test.js     # renders every tab from the fixture
 node tests/nav_test.js             # sub-tab router and panel coverage
+node tests/demo_fallback_test.js   # no backend: falls back to the fixture, Collect now stays local
 python demo/verify_demo.py         # no unexplained strings in the fixture
 python demo/audit_fixture.py       # the fixture does not contradict itself
 python demo/strip_comments.py --check   # no comment or docstring has come back

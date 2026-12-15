@@ -143,6 +143,7 @@ def harvest(text: str) -> set[str]:
     terms |= set(re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", text))
     terms |= {m.group(1) for m in DOMAINISH.finditer(text)
               if m.group(1).lower() not in PUBLIC_DOMAINS
+              and not m.group(1).startswith("self.")
               and (m.group(1).lower().endswith('.onmicrosoft.com')
                    or not any(m.group(1).lower().endswith("." + d) for d in PUBLIC_DOMAINS))
               and (m.start() == 0 or text[m.start() - 1] not in "._")}

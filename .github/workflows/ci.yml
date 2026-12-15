@@ -61,7 +61,7 @@ jobs:
 
       - name: Every other UI test that ships with the app
         run: |
-          for f in tests/design_v2_test.js tests/exo_collect_status_test.js                    tests/impersonation_draft_test.js tests/mam_flagged_app_test.js                    tests/new_domain_panel_test.js tests/notify_draft_test.js                    tests/recovery_key_badge_test.js tests/action_flags_test.js tests/collect_now_ui_test.js tests/data_flags_test.js tests/device_retiring_ui_test.js tests/dlp_copilot_admin_ui_test.js tests/mam_enforce_plan_test.js tests/mfa_guest_note_test.js tests/risky_click_label_test.js tests/sharing_rows_test.js tests/unattended_colors_test.js; do
+          for f in tests/design_v2_test.js tests/exo_collect_status_test.js                    tests/impersonation_draft_test.js tests/mam_flagged_app_test.js                    tests/new_domain_panel_test.js tests/notify_draft_test.js                    tests/recovery_key_badge_test.js tests/action_flags_test.js tests/collect_now_ui_test.js tests/data_flags_test.js tests/device_retiring_ui_test.js tests/dlp_copilot_admin_ui_test.js tests/mam_enforce_plan_test.js tests/mfa_guest_note_test.js tests/risky_click_label_test.js tests/sharing_rows_test.js tests/unattended_colors_test.js tests/guest_keep_ui_test.js tests/demo_fallback_test.js; do
             echo "--- $f"; node "$f"; done
 
       # The demo-only edits live in one script so a re-sync of app/ from the private repository

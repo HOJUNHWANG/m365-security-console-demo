@@ -193,8 +193,41 @@ async def lifespan(_app: FastAPI):
                 await task
 
 
-app = FastAPI(title="MS365 Security Dashboard", lifespan=lifespan)
+app = FastAPI(title="MS365 Security Dashboard", lifespan=lifespan,
+              docs_url=None, redoc_url=None, openapi_url=None)
 STATIC_DIR = Path(__file__).parent / "static"
+
+SECURITY_HEADERS = {
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": "frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "same-origin",
+}
+
+
+class SecurityHeadersMiddleware:
+    def __init__(self, app_):
+        self.app = app_
+        self._add = [(k.lower().encode("latin-1"), v.encode("latin-1"))
+                     for k, v in SECURITY_HEADERS.items()]
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        async def send_with_headers(message):
+            if message["type"] == "http.response.start":
+                headers = list(message.get("headers") or [])
+                have = {k.lower() for k, _ in headers}
+                headers += [(k, v) for k, v in self._add if k not in have]
+                message = {**message, "headers": headers}
+            await send(message)
+
+        await self.app(scope, receive, send_with_headers)
+
+
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 def _data_health(snap: dict) -> dict:
@@ -244,20 +277,16 @@ async def health():
 
 
 @app.get("/api/summary")
-async def summary(live: bool = False):
-    if live:
-        snap = await _collect_once("live")
-    else:
-        snap = cache.read_snapshot()
-        if snap is None:
-            async with _collect_lock:
-                snap = await pipeline.refresh()
+async def summary():
+    snap = cache.read_snapshot()
+    if snap is None:
+        async with _collect_lock:
+            snap = await pipeline.refresh()
     out = dict(snap)
-    if not live:
-        try:
-            out["exchangeEop"] = await exchange_eop.fetch()
-        except Exception:
-            pass
+    try:
+        out["exchangeEop"] = await exchange_eop.fetch()
+    except Exception:
+        pass
     try:
         out["intuneDevices"] = intune_devices.apply_manual_keys(out.get("intuneDevices"),
                                                                 intune_devices.load_manual_keys())

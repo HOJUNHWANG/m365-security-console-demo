@@ -47,7 +47,7 @@ let a = mam(actions(D(15, 40)));
 check('★ 공지 직후(15일 남음) → info · 남은 날 · 인원 · 공지일', a.length === 1 && a[0][0] === 'info' && /15d left · notice sent 2026-11-17\) — 40 active people/.test(a[0][1]));
 check('일반 report-only high 안 뜸', !a.some(x => /Report-only CA pilot/.test(x[1])));
 a = mam(actions(D(7, 12)));
-check('★ 7일 전(11-25)부터 → med', a.length === 1 && a[0][0] === 'med' && /7d left/.test(a[0][1]));
+check('★ 7일 전(11-25)에도 info — 인원 기반 경고 끔(11-25 운영자)', a.length === 1 && a[0][0] === 'info' && /7d left/.test(a[0][1]) && /12 active people/.test(a[0][1]));
 a = mam(actions(D(8, 12)));
 check('8일 전은 아직 info', a.length === 1 && a[0][0] === 'info');
 
@@ -72,7 +72,8 @@ const card = (days, left) => { vm.runInContext('globalThis.__m = ' + JSON.string
   deviceIdGaps: { measured: true, missingActivePeople: left, missingPeople: left, activeDays: 14, byApp: {}, missingActiveUsers: [] } }), ctx);
   return vm.runInContext('mamPanel(globalThis.__m)', ctx); };
 check('카드 KPI · 배지: 경고 구간 전 = 파랑(info)', /b-info">enforce 2026-12-02/.test(card(15, 40)));
-check('카드 배지: 7일 전부터 = 노랑', /b-med">enforce 2026-12-02/.test(card(7, 40)));
+check('★ 카드 배지 · 타일: 7일 전에도 노랑 아님(11-25 운영자)', /b-info">enforce 2026-12-02/.test(card(7, 40)) && !/kpi warn/.test(card(7, 40)));
+check('카드 배지: 날짜 지나면 빨강(아직 report-only)', /b-high">enforce 2026-12-02/.test(card(-1, 40)));
 const ps = [{ user: 'a@x', status: 'register', platform: 'iOS', outlook: 'noId', teams: 'noId', iosDeviceInTenant: false, lastUsed: '2026-11-16T00:00:00Z' },
             { user: 'b@x', status: 'reopen', platform: 'iOS', outlook: 'noId', teams: null, iosDeviceInTenant: true, lastUsed: '2026-11-16T00:00:00Z' },
             { user: 'c@x', status: 'ready', platform: 'Android', outlook: 'id', teams: 'id', iosDeviceInTenant: false, lastUsed: null }];

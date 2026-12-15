@@ -72,7 +72,8 @@ LAST = ["lovelace", "hopper", "turing", "dijkstra", "liskov", "torvalds", "hamil
 
 ROOMS = ["conf-atrium", "conf-harbor", "conf-summit", "reception-kiosk", "lobby-display",
          "warehouse-scanner", "training-room", "conf-observatory", "shipping-terminal",
-         "showroom-display", "conf-annex", "breakroom-signage"]
+         "showroom-display", "conf-annex", "breakroom-signage", "conf-lakeside",
+         "mailroom-kiosk", "front-desk", "lab-bench"]
 
 BROWSERS = ["Edge 151", "Chrome 151", "Chrome 150", "Firefox 134", "Safari 18",
             "Internet Explorer 11", "Edge 18"]
@@ -505,6 +506,13 @@ OVERRIDES: dict[str, list] = {
     "riskySignins.caFailures[].controls[]": CA_CONTROLS,
     "riskySignins.caFailures[].policies[]": CA_POLICIES,
     "riskySignins.caPolicyEval[].controls[]": CA_CONTROLS,
+    "riskySignins.nonInteractive.accounts[].controls[]": ["RequireCompliantApp", "RequireCompliantApp",
+                                                          "Block", "RequireCompliantDevice", "Mfa"],
+    "exchangeEop.impersonation.newDomainLookup.lastRun.bootstrap": ["cache"],
+    "accountSummary.guestList[].keptNote": [
+        "Kept on purpose: external auditor for the annual review - re-check after fieldwork closes.",
+        "Kept on purpose: partner engineer on the shared project site until the contract ends.",
+    ],
     "riskySignins.caReportOnlyImpact[].device": DEVICE_CLAIMS,
     "riskySignins.caFailures[].device": DEVICE_CLAIMS,
     "entraAccess.caPolicies[].users": ["All users", "1 group", "2 groups, 1 excluded",
@@ -1565,6 +1573,57 @@ def cohere(out: dict) -> list[str]:
         if "personal" in it:
             it["personal"] = sum(1 for r in rows if r.get("owner") == "Personal")
         notes.append(f"intuneDevices split: {comp} compliant + {len(rows) - comp} not = {len(rows)}")
+
+        acs = out.get("accountSummary")
+        if isinstance(acs, dict) and isinstance(acs.get("guestList"), list):
+            notes_pool = OVERRIDES["accountSummary.guestList[].keptNote"]
+            k = 0
+            for g in acs["guestList"]:
+                nm = re.sub(r"[^a-z ]", "", str(g.get("name") or "").lower()).split()
+                if "address" in g and len(nm) >= 2:
+                    g["address"] = f"{nm[0]}.{nm[-1]}@{REAL_DOMAINS[0]}"
+                if "keptNote" in g:
+                    g["keptNote"] = notes_pool[k % len(notes_pool)] if g.get("kept") else ""
+                    k += bool(g.get("kept"))
+            notes.append("accountSummary.guestList: external addresses from the guest name, notes only on kept guests")
+
+        upd = it.get("updates")
+        if isinstance(upd, dict) and isinstance(upd.get("counts"), dict):
+            sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+            from app.sources import windows_updates as wu
+            rel = wu.RELEASES
+            builds = {
+                "current": [f"10.0.26200.{rel[0]['lcu']}", f"10.0.26100.{rel[0]['lcu']}"],
+                "hotpatch": [f"10.0.26100.{rel[0]['hotpatch']}"],
+                "behind1": [f"10.0.26200.{rel[1]['lcu']}", f"10.0.26100.{rel[1]['hotpatch']}"],
+                "behind": [f"10.0.26200.{rel[2]['lcu']}", "10.0.26100.8037"],
+                "featureOld": ["10.0.22631.4460"],
+            }
+            win = [r for r in rows if r.get("os") == "Windows"]
+            weights = {s: max(0, int(upd["counts"].get(s) or 0)) for s in builds}
+            total_w = sum(weights.values()) or 1
+            share = {s: weights[s] * len(win) / total_w for s in builds}
+            want = {s: int(share[s]) for s in builds}
+            for s in sorted(builds, key=lambda s: share[s] - want[s], reverse=True):
+                if sum(want.values()) >= len(win):
+                    break
+                want[s] += 1
+            for s in builds:
+                if weights[s] and not want[s]:
+                    big = max(want, key=want.get)
+                    want[big] -= 1
+                    want[s] = 1
+            order = [s for s in builds for _ in range(want[s])]
+            random.Random(11).shuffle(order)
+            for i, (r, s) in enumerate(zip(win, order)):
+                r["osVersion"] = builds[s][i % len(builds[s])]
+            graph_rows = [{"operatingSystem": r.get("os"), "osVersion": r.get("osVersion"), "id": r.get("id"),
+                           "deviceName": r.get("name"), "lastSyncDateTime": r.get("lastSync"),
+                           "userPrincipalName": r.get("user")} for r in rows]
+            it["updates"] = wu.summarize(graph_rows)
+            c = it["updates"]["counts"]
+            notes.append("intuneDevices.updates rebuilt from %d Windows rows: %s"
+                         % (len(win), ", ".join(f"{k}={v}" for k, v in c.items() if v)))
 
     for src, rate_key, num_key, den_key in [
         ("riskySignins", "failRate", "failed", "logins"),

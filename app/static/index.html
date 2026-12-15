@@ -1203,7 +1203,6 @@
     I18N.ko["Legacy authentication protocols are enabled for SharePoint — an MFA bypass path"] = "SharePoint 에 레거시 인증 프로토콜이 켜져 있습니다 — MFA 우회 경로입니다";
     I18N.ko["Legacy client"] = "레거시 클라이언트";
     I18N.ko["Legacy protocols (IMAP/POP/SMTP/ActiveSync/Other clients) bypass MFA and are a top account-takeover vector. If this is 0, you can safely block legacy auth with a Conditional Access policy."] = "레거시 프로토콜(IMAP/POP/SMTP/ActiveSync/기타 클라이언트)은 MFA 를 우회하며 계정 탈취의 주된 경로입니다. 이 값이 0 이면 Conditional Access 정책으로 레거시 인증을 안전하게 막을 수 있습니다.";
-    I18N.ko["Live collecting… (a few seconds)"] = "실시간 수집 중… (몇 초 걸립니다)";
     I18N.ko["Loading…"] = "불러오는 중…";
     I18N.ko["Location"] = "위치";
     I18N.ko["Locked out now"] = "지금 잠긴 사람";
@@ -1246,6 +1245,12 @@
     I18N.ko["Need Manual Install"] = "수동 설치 필요";
     I18N.ko["Needs improvement"] = "개선 필요";
     I18N.ko["Never accepted"] = "수락한 적 없음";
+    I18N.ko["Kept by decision"] = "결정으로 유지";
+    I18N.ko["GUEST_KEEP · not counted for review"] = "GUEST_KEEP · 검토 수에서 뺌";
+    I18N.ko["Kept"] = "유지";
+    I18N.ko["Kept on purpose (GUEST_KEEP)"] = "일부러 유지(GUEST_KEEP)";
+    I18N.ko["GUEST_KEEP entry is not an address and was ignored: {0}"] = "GUEST_KEEP 항목이 주소 형식이 아니라 무시했습니다: {0}";
+    I18N.ko["GUEST_KEEP lists {0}, which is no longer a guest here — remove the entry from .env."] = "GUEST_KEEP 의 {0} 는 이제 게스트에 없습니다 — .env 에서 항목을 지우세요.";
     I18N.ko["New Sites ({0}d)"] = "새 사이트 ({0}일)";
     I18N.ko["New and existing guests (authenticated)"] = "신규·기존 게스트 (인증 필요)";
     I18N.ko["New site"] = "새 사이트";
@@ -1651,6 +1656,7 @@
     I18N.ko["none available"] = "없음";
     I18N.ko["none found"] = "없음";
     I18N.ko["none in 24h · {0} earlier this week"] = "24시간 내 없음 · 이번 주 앞쪽에 {0}건";
+    I18N.ko["none in {0}d"] = "{0}일간 없음";
     I18N.ko["none in window"] = "구간 내 없음";
     I18N.ko["none on externally shared sites"] = "외부 공유 사이트에는 없음";
     I18N.ko["normal MFA fallback"] = "정상적인 MFA 대체 경로";
@@ -2130,6 +2136,23 @@
     I18N.ko["{0} of {1} Pro devices onboarded"] = "Pro {1}대 중 {0}대 연결";
     I18N.ko["Defender · Devices"] = "Defender · 기기";
     I18N.ko["Defender onboarding"] = "Defender 연결";
+    I18N.ko["Windows Updates"] = "Windows 업데이트";
+    I18N.ko["Up to date"] = "최신";
+    I18N.ko["of {0} Windows · {1} security update"] = "Windows {0}대 중 · {1} 보안 업데이트 기준";
+    I18N.ko["Cumulative update"] = "누적 업데이트";
+    I18N.ko["build .{0} or later · {1}"] = "빌드 .{0} 이상 · {1}";
+    I18N.ko["Hotpatch"] = "Hotpatch";
+    I18N.ko["build .{0} · {1}"] = "빌드 .{0} · {1}";
+    I18N.ko["One month behind"] = "한 달 늦음";
+    I18N.ko["Two or more months behind"] = "두 달 이상 늦음";
+    I18N.ko["Feature update needed"] = "기능 업데이트 필요";
+    I18N.ko["older than 24H2"] = "24H2 보다 오래됨";
+    I18N.ko["Build not judged"] = "판정 안 한 빌드";
+    I18N.ko["not in the build table"] = "기준표에 없는 빌드";
+    I18N.ko["The build table is out of date: Patch Tuesday was {0}, but the table still ends at {1}. Devices on last month's build are shown as up to date - add this month's builds to RELEASES in app/sources/windows_updates.py."] = "기준 빌드표가 오래됐습니다: 패치 화요일이 {0} 이었는데 표는 아직 {1} 에서 끝납니다. 지난달 빌드 기기가 '최신' 으로 보입니다 — app/sources/windows_updates.py 의 RELEASES 에 이번 달 빌드를 넣으십시오.";
+    I18N.ko["{0} of {1} up to date · next Patch Tuesday {2}"] = "{1}대 중 {0}대 최신 · 다음 패치 화요일 {2}";
+    I18N.ko["Judged from the OS build Intune reports. <b>Hotpatch</b> devices get the month's security fixes as a lower build number than the cumulative update, so both count as up to date. <b>Defender's vulnerability page keeps recommending the cumulative update to Hotpatch devices</b> because it compares version numbers - that recommendation is not a missing patch. The build table is updated by hand each month (<code>app/sources/windows_updates.py</code>)."] = "Intune 이 보고한 OS 빌드로 판정합니다. <b>Hotpatch</b> 기기는 그 달 보안 수정을 누적 업데이트보다 낮은 빌드 번호로 받으므로 둘 다 최신으로 셉니다. <b>Defender 취약점 화면은 Hotpatch 기기에 누적 업데이트를 계속 권고합니다</b> — 버전 숫자만 비교하기 때문이며, 그 권고는 빠진 패치가 아닙니다. 기준 빌드표는 매달 손으로 넣습니다(<code>app/sources/windows_updates.py</code>).";
+    I18N.ko["Every Windows device has this month's security update."] = "모든 Windows 기기가 이번 달 보안 업데이트를 받았습니다.";
 
     function setLang(l){
       if(LANGS.indexOf(l)<0) return;
@@ -2361,7 +2384,7 @@
         'Recent Failed Sign-ins','Multi-IP Sign-in Users','Password-Spray Source IPs','Report-only Impact',
         'Device CA Blocks','Device CA Blocks — who cannot work right now'],
       entraAccess:['Entra ID Access Policies'], caExceptions:['CA Exceptions','CA Exceptions — nothing expires on its own'],
-      unattendedAccounts:['Unattended Account Exposure'], intuneDevices:['Intune Devices','Managed Devices','Device Inventory','Compliance Policies'],
+      unattendedAccounts:['Unattended Account Exposure'], intuneDevices:['Intune Devices','Managed Devices','Device Inventory','Windows Updates','Compliance Policies'],
       mamRegistrations:['Mobile App Protection (MAM)'], deviceIdentity:['Device Identity Coherence'],
       defenderEndpoint:['Defender Endpoint Onboarding'], intuneBaseline:['Intune Baseline Settings'], senderVolume:['Daily Sending Limit'],
       browserClaims:['Browser Device Claims','Browser Device Claims — SSO extension rollout'],
@@ -2580,7 +2603,7 @@
         const left = mamGap?.measured ? (mamGap.missingActivePeople||0) : null;
         if(mamPlan.daysLeft<0) a.push(['high',
           tf('{0}: enforce date {1} has passed but the policy is still report-only — enforce it, or move the date', mamPlan.policy, mamPlan.enforceOn),'devices.apps','Mobile App Protection (MAM)']);
-        else a.push([left && mamPlan.warning ? 'med' : 'info', left==null
+        else a.push(['info', left==null
           ? tf('{0}: enforce on {1} ({2}d left · notice sent {3})', mamPlan.policy, mamPlan.enforceOn, mamPlan.daysLeft, mamPlan.noticeSent)
           : left
             ? tf('{0}: enforce on {1} ({2}d left · notice sent {3}) — {4} active people still have Outlook/Teams without a device ID; follow up before the date', mamPlan.policy, mamPlan.enforceOn, mamPlan.daysLeft, mamPlan.noticeSent, left)
@@ -2695,7 +2718,7 @@
              !rs?.available?'':rs.deviceCaClassifiable===false?'policy list unreadable'
                :dcb?tf('{0} sign-in(s), last 24h', rs.deviceCaBlockEvents24h)
                :dcbW?tf('none in 24h · {0} earlier this week', dcbW)
-               :`none in ${rs.windowDays}d`,
+               :tf('none in {0}d', rs.windowDays),
              !rs?.available?'':rs.deviceCaClassifiable===false?'warn'
                :dcb?'bad':dcbW?'warn':'ok',
              PORTAL.entraSignIns);
@@ -2966,21 +2989,29 @@
       k += kpi(acc.guestsDormant||0,'Dormant',tf('no sign-in in {0}d', acc.dormantDays), acc.guestsDormant?'warn':'ok');
       k += kpi(acc.guestsPending||0,'Never accepted','invitation still open', acc.guestsPending?'warn':'ok');
       k += kpi(acc.guestsNeverSignedIn||0,'Accepted, never used','accepted but zero sign-ins', acc.guestsNeverSignedIn?'warn':'ok');
+      if(acc.guestsKept) k += kpi(acc.guestsKept,'Kept by decision','GUEST_KEEP · not counted for review','');
 
       const who = g => g.mail || (g.upn||'').split('#EXT#')[0].replace(/_/g,'@');
+      const keptBadge = g => g.kept
+        ? ` <span class="badge b-info" title="${esc(g.keptNote||t('Kept on purpose (GUEST_KEEP)'))}">${esc(t('Kept'))}</span>` : '';
       const rows = list.map(g=>[
         `<span class="trunc">${esc(g.name||'—')}</span>`,
         `<span class="mono sm trunc">${esc(who(g))}</span>`,
-        g.pending?`<span class="badge b-med" title="Invitation sent but never accepted">Never accepted</span>`
+        (g.pending?`<span class="badge ${g.kept?'b-zero':'b-med'}" title="Invitation sent but never accepted">Never accepted</span>`
           :g.enabled?`<span class="badge b-ok">Accepted</span>`
-          :`<span class="badge b-info">Disabled</span>`,
-        g.neverSignedIn?`<span class="badge b-med">never</span>`
+          :`<span class="badge b-info">Disabled</span>`) + keptBadge(g),
+        g.neverSignedIn?`<span class="badge ${g.kept?'b-zero':'b-med'}">never</span>`
           :`<span class="mono sm nw">${fmt(g.lastActivity)}</span>`,
         g.daysIdle==null?`<span class="badge b-zero">—</span>`
+          :g.kept?`<span class="badge b-zero">${g.daysIdle}d</span>`
           :g.daysIdle>=acc.dormantDays?`<span class="badge b-high">${g.daysIdle}d</span>`
           :g.daysIdle>=30?`<span class="badge b-med">${g.daysIdle}d</span>`
           :`<span class="badge b-ok">${g.daysIdle}d</span>`,
         g.invited?`<span class="mono sm nw">${fmt(g.invited)}</span>`:'—']);
+      const keepNotes = (acc.guestKeepErrors||[]).map(e =>
+          `<div class="notice">⚠ ${esc(tf('GUEST_KEEP entry is not an address and was ignored: {0}', e))}</div>`).join('')
+        + (acc.guestKeepUnmatched||[]).map(a =>
+          `<div class="muted" style="font-size:12px;margin-top:6px">${esc(tf('GUEST_KEEP lists {0}, which is no longer a guest here — remove the entry from .env.', a))}</div>`).join('');
 
       const body = help('A guest is a standing external identity in your tenant. <b>Never accepted</b> = the '
         + 'invitation was never used; <b>Dormant</b> = accepted but idle, which is access nobody is watching. '
@@ -2989,7 +3020,8 @@
         + 'hours, so this measures months of idleness, not what happened in the last minute.')
         + `<div class="kpis" style="margin:0 0 10px">${k}</div>`
         + table(['Name','External address','State','Last activity','Idle','Invited'], rows, {scroll:400})
-        + (acc.guestListTruncated ? `<div class="muted" style="font-size:12px;margin-top:6px">List capped for display; the counts above cover every guest.</div>` : '');
+        + (acc.guestListTruncated ? `<div class="muted" style="font-size:12px;margin-top:6px">List capped for display; the counts above cover every guest.</div>` : '')
+        + keepNotes;
       return panel('Guest Accounts',
         tf('{0} guest(s) · {1} need review', acc.guests, (acc.guestsDormant||0)+(acc.guestsPending||0)),
         body, link);
@@ -3237,6 +3269,38 @@
         + rkNote
         + `<div class="kpis kpis-fit" style="margin:0 0 14px">${kState}</div><div class="kpis kpis-fit" style="margin:0">${k}</div>`,
         ext(PORTAL.intuneDevices, 'Intune · Devices'));
+
+      const up=dv.updates;
+      if(up&&up.baseline&&up.windows){
+        const c=up.counts||{}, b=up.baseline;
+        let ku=kpi(up.upToDate,'Up to date', tf('of {0} Windows · {1} security update', up.windows, b.month),
+                   up.upToDate>=up.windows?'ok':'warn', PORTAL.intuneDevices);
+        ku+=kpi(c.current||0,'Cumulative update', tf('build .{0} or later · {1}', b.lcu, b.lcuKb), 'ok', PORTAL.intuneDevices);
+        if(b.hotpatch) ku+=kpi(c.hotpatch||0,'Hotpatch', tf('build .{0} · {1}', b.hotpatch, b.hotpatchKb), 'ok', PORTAL.intuneDevices);
+        ku+=kpi(c.behind1||0,'One month behind',null, c.behind1?'warn':'ok', PORTAL.intuneDevices);
+        ku+=kpi(c.behind||0,'Two or more months behind',null, c.behind?'bad':'ok', PORTAL.intuneDevices);
+        ku+=kpi(c.featureOld||0,'Feature update needed','older than 24H2', c.featureOld?'bad':'ok', PORTAL.intuneDevices);
+        if(c.unknown) ku+=kpi(c.unknown,'Build not judged','not in the build table','', PORTAL.intuneDevices);
+        const stBadge=s=>{
+          const m={behind1:['b-med','One month behind'], behind:['b-high','Two or more months behind'],
+                   featureOld:['b-high','Feature update needed'], unknown:['b-zero','Build not judged']}[s]||['b-zero',s];
+          return `<span class="badge ${m[0]}">${esc(t(m[1]))}</span>`; };
+        const urows=(up.behindDevices||[]).map(d=>[
+          d.id?`<a class="dl trunc" href="${esc(deepLink.device(d.id))}" target="_blank" rel="noopener noreferrer">${esc(d.name||'—')}</a>`
+              :`<span class="trunc">${esc(d.name||'—')}</span>`,
+          `<span class="mono sm nw">${esc(d.osVersion||'')}</span>`, stBadge(d.status),
+          `<span class="mono sm nw">${fmt(d.lastSync)}</span>`, `<span class="mono sm trunc">${esc(d.user||'')}</span>`]);
+        const staleMsg = up.stale
+          ? `<div class="notice nodata">⚠ ${esc(tf('The build table is out of date: Patch Tuesday was {0}, but the table still ends at {1}. Devices on last month\'s build are shown as up to date - add this month\'s builds to RELEASES in app/sources/windows_updates.py.', up.nextPatchTuesday, b.month))}</div>`
+          : '';
+        html += panel('Windows Updates', tf('{0} of {1} up to date · next Patch Tuesday {2}', up.upToDate, up.windows, up.nextPatchTuesday),
+          staleMsg
+          + help('Judged from the OS build Intune reports. <b>Hotpatch</b> devices get the month\'s security fixes as a lower build number than the cumulative update, so both count as up to date. <b>Defender\'s vulnerability page keeps recommending the cumulative update to Hotpatch devices</b> because it compares version numbers - that recommendation is not a missing patch. The build table is updated by hand each month (<code>app/sources/windows_updates.py</code>).')
+          + `<div class="kpis kpis-fit" style="margin:0 0 14px">${ku}</div>`
+          + (urows.length?table(['Device','Build','Status','Last sync','User'],urows,{scroll:320})
+                         :`<div class="empty">${esc(t('Every Windows device has this month\'s security update.'))}</div>`),
+          ext(PORTAL.intuneDevices, 'Intune · Devices'));
+      }
 
       const compBadge=s=>{ const cls=s==='compliant'?'b-ok':(s==='noncompliant'||s==='error')?'b-high':s==='inGracePeriod'?'b-med':'b-info';
         return `<span class="badge ${cls}">${esc(s||'unknown')}</span>`; };
@@ -3746,9 +3810,13 @@
         + 'stuck in a retry loop (a phone mail app) while the account\'s other clients work.')
         + `<div class="kpis" style="margin:0 0 10px">${k}</div>`;
 
-      if(ni.truncated){
+      const gap = ni.coverageGapMinutes;
+      if(ni.truncated && (gap==null || gap > (ni.gapWarnMinutes||30))){
+        const covered = gap==null ? null : Math.max(0, ni.windowHours - gap/60);
         body += `<div class="notice" style="margin-bottom:10px">⚠ Record cap reached — results cover only from `
-          + `${fmt(ni.coverageFrom)} onward, not the full ${ni.windowHours}h. Anything blocked before that is not shown.</div>`;
+          + `${fmt(ni.coverageFrom)} onward`
+          + (covered==null ? '' : ` (${covered.toFixed(1)}h of ${ni.windowHours}h)`)
+          + `, not the full ${ni.windowHours}h. Anything blocked before that is not shown.</div>`;
       }
 
       const accts = ni.accounts||[];
@@ -5344,21 +5412,21 @@
         + kpi(m.registeredUsers||0, 'Registered', tf('{0} app registration(s)', m.registrationCount||0),
               (m.registeredUsers||0) ? 'ok' : 'warn')
         + kpi(missing, 'No registration yet', 'cannot tell "not yet" from "blocked"',
-              missing ? (missing > targeted*0.25 ? 'warn' : 'info') : 'ok')
+              missing ? 'info' : 'ok')
         + kpi(m.flaggedCount||0, 'Flagged devices', 'rooted · bootloader · modified ROM',
               (m.flaggedCount||0) ? 'bad' : 'ok')
         + kpi(m.staleRegistrations||0, 'Not checking in',
-              tf('{0}d+ since last sync', m.staleDays||14), (m.staleRegistrations||0) ? 'warn' : 'ok')
+              tf('{0}d+ since last sync', m.staleDays||14), (m.staleRegistrations||0) ? 'info' : 'ok')
         + (g?.measured ? kpi(g.missingActivePeople||0, 'Blocked if CA enforced',
               tf('Outlook/Teams without device ID · used in {0}d · {1} incl. idle', g.activeDays||14, g.missingPeople||0),
-              (g.missingActivePeople||0) ? ((m.enforceHold || (m.enforcePlan && !m.enforcePlan.warning)) ? 'info' : 'warn') : 'ok') : '')
+              (g.missingActivePeople||0) ? 'info' : 'ok') : '')
         + `</div>`;
       if(g?.measured){
         const ba=Object.entries(g.byApp||{}).sort();
         body += `<div class="muted sm" style="margin:6px 0">${esc(t('Device ID on the app registration (latest per person · app):'))} `
           + ba.map(([k,v])=>`<span class="mono sm">${esc(k)}</span> ${v.withId} / <b>${v.withoutId}</b>`).join(' · ')
           + (m.enforceHold?` · <span class="badge b-info">${esc(tf('enforce on hold since {0}', m.enforceHold.on))}</span>`:'')
-          + (m.enforcePlan?` · <span class="badge ${m.enforcePlan.daysLeft<0?'b-high':(m.enforcePlan.warning?'b-med':'b-info')}">${esc(tf('enforce {0} · notice sent {1}', m.enforcePlan.enforceOn, m.enforcePlan.noticeSent))}</span>`:'')
+          + (m.enforcePlan?` · <span class="badge ${m.enforcePlan.daysLeft<0?'b-high':'b-info'}">${esc(tf('enforce {0} · notice sent {1}', m.enforcePlan.enforceOn, m.enforcePlan.noticeSent))}</span>`:'')
           + (m.enforcePlan&&m.enforcePlan.missingAtNotice!=null?` · ${esc(tf('{0} at notice → {1} now', m.enforcePlan.missingAtNotice, g.missingActivePeople||0))}`:'')
           + `</div>`;
         body += help('<b>CA11 - Require app protection for mobile</b> (require app protection) matches the phone by its <b>Entra device ID</b>. An app registration without one fails the policy even though app protection is set up — on enforce, that person\'s Outlook/Teams stop. The fix is one step on the phone: <b>Authenticator → ⋯ → Settings → Device registration</b>. Android registers through Company Portal and gets the ID automatically; iOS does not.');
@@ -5950,10 +6018,10 @@
       return walk(d);
     }
 
-    async function fetchSummary(live){
+    async function fetchSummary(){
       if(!DEMO_MODE){
         try{
-          const res = await fetch('/api/summary'+(live?'?live=1':''));
+          const res = await fetch('/api/summary');
           if(res.ok) return await res.json();
         }catch(e){ }
         DEMO_MODE = true;
@@ -5968,18 +6036,18 @@
       return demoFreshen(await res.json());
     }
 
-    async function load(live, opts){
+    async function load(_unused, opts){
       const quiet = !!(opts && opts.quiet);
       const btn=document.getElementById('refresh');
       if(!quiet){
         btn.disabled=true;
-        btn.textContent = DEMO_MODE ? t('⟳ Re-reading…') : (live?t('⟳ Collecting…'):t('⟳ Loading…'));
+        btn.textContent = DEMO_MODE ? t('⟳ Re-reading…') : t('⟳ Loading…');
         document.getElementById('updated').textContent = DEMO_MODE
           ? t('Re-reading the bundled demo snapshot…')
-          : (live?t('Live collecting… (a few seconds)'):t('Loading…'));
+          : t('Loading…');
       }
       try{
-        const next=await fetchSummary(live);
+        const next=await fetchSummary();
         if(quiet && next._collectedAt && DATA && next._collectedAt === DATA._collectedAt
            && next.exchangeEop?.collectedAt === DATA.exchangeEop?.collectedAt){
           renderAge(); renderHealth();
@@ -5995,7 +6063,6 @@
         renderNav();
         renderMain();
         if(quiet){ main.scrollTop = keepScroll; toast(t('Dashboard updated with a newer collection')); }
-        else if(DEMO_MODE && live){ toast(t('Demo: re-read the bundled snapshot — no tenant was contacted')); }
         renderAge(); renderHealth();
         return true;
       }catch(e){
@@ -6015,6 +6082,7 @@
     }
     async function collectNow(){
       if(_collecting) return;
+      if(DEMO_MODE){ await load(false); toast(t('Demo: re-read the bundled snapshot — no tenant was contacted')); return; }
       _collecting = true;
       const btn=document.getElementById('refresh'), upd=document.getElementById('updated');
       btn.disabled=true; btn.textContent=t('⟳ Collecting…');

@@ -62,10 +62,10 @@ DEMO_BLOCK = r"""    let DEMO_MODE = false;
       return walk(d);
     }
 
-    async function fetchSummary(live){
+    async function fetchSummary(){
       if(!DEMO_MODE){
         try{
-          const res = await fetch('/api/summary'+(live?'?live=1':''));
+          const res = await fetch('/api/summary');
           if(res.ok) return await res.json();
         }catch(e){ }
         DEMO_MODE = true;
@@ -122,40 +122,35 @@ EDITS = [
 
     ("const DEMO_FILE = 'demo-summary.json';",
      "static-demo fallback (DEMO_MODE / demoFreshen / fetchSummary)",
-     "    async function load(live, opts){", DEMO_BLOCK + "    async function load(live, opts){"),
+     "    async function load(_unused, opts){", DEMO_BLOCK + "    async function load(_unused, opts){"),
 
-    ("await fetchSummary(live)", "load() reads through the fallback rather than fetch() directly",
-     "        const res=await fetch('/api/summary'+(live?'?live=1':''));" + NL
+    ("await fetchSummary()", "load() reads through the fallback rather than fetch() directly",
+     "        const res=await fetch('/api/summary');" + NL
      + "        const next=await res.json();",
-     "        const next=await fetchSummary(live);"),
+     "        const next=await fetchSummary();"),
 
     ("DEMO_MODE ? t('" + REFRESH + " Re-reading",
      "button and header text tell the truth in demo mode",
-     "        btn.disabled=true; btn.textContent= live?t('" + REFRESH + " Collecting" + ELL
-     + "'):t('" + REFRESH + " Loading" + ELL + "');" + NL
-     + "        document.getElementById('updated').textContent= live?t('Live collecting" + ELL
-     + " (a few seconds)'):t('Loading" + ELL + "');",
+     "        btn.disabled=true; btn.textContent=t('" + REFRESH + " Loading" + ELL + "');" + NL
+     + "        document.getElementById('updated').textContent=t('Loading" + ELL + "');",
      "        btn.disabled=true;" + NL
-     + "        btn.textContent = DEMO_MODE ? t('" + REFRESH + " Re-reading" + ELL + "') : (live?t('"
-     + REFRESH + " Collecting" + ELL + "'):t('" + REFRESH + " Loading" + ELL + "'));" + NL
+     + "        btn.textContent = DEMO_MODE ? t('" + REFRESH + " Re-reading" + ELL + "') : t('"
+     + REFRESH + " Loading" + ELL + "');" + NL
      + "        document.getElementById('updated').textContent = DEMO_MODE" + NL
      + "          ? t('Re-reading the bundled demo snapshot" + ELL + "')" + NL
-     + "          : (live?t('Live collecting" + ELL + " (a few seconds)'):t('Loading" + ELL
-     + "'));"),
+     + "          : t('Loading" + ELL + "');"),
+
+    ("if(DEMO_MODE){ await load(false);", "Collect now re-reads the fixture in demo mode",
+     "    async function collectNow(){" + NL + "      if(_collecting) return;",
+     "    async function collectNow(){" + NL + "      if(_collecting) return;" + NL
+     + "      if(DEMO_MODE){ await load(false); toast(t('Demo: re-read the bundled snapshot " + DASH
+     + " no tenant was contacted')); return; }"),
 
     ("t('" + REFRESH + " Reload demo data')", "button label after a demo reload",
      "}finally{ if(!quiet){ btn.disabled=false; btn.textContent=t('" + REFRESH
      + " Collect now'); } }",
      "}finally{ if(!quiet){ btn.disabled=false; btn.textContent = DEMO_MODE ? t('"
      + REFRESH + " Reload demo data') : t('" + REFRESH + " Collect now'); } }"),
-
-    ("no tenant was contacted", "toast explaining what the button actually did",
-     "if(quiet){ main.scrollTop = keepScroll; toast(t('Dashboard updated with a newer "
-     "collection')); }",
-     "if(quiet){ main.scrollTop = keepScroll; toast(t('Dashboard updated with a newer "
-     "collection')); }" + NL
-     + "        else if(DEMO_MODE && live){ toast(t('Demo: re-read the bundled snapshot " + DASH
-     + " no tenant was contacted')); }"),
 
     ("sits next to this file", "error text covers the static case too",
      "tf('Backend call failed: {0}. Check server logs and .env.', String(e))",
@@ -188,6 +183,8 @@ GAPS_BLOCK = r'''const UPSTREAM_GAPS = [
   'in CA-Pilot-Users',
   'med', 'high', 'low', 'informational',
   'complete',
+  'no platform condition set',
+  'identifiers stripped',
 ];
 const UPSTREAM_LITERALS = [
   'Microsoft-side',

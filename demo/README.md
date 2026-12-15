@@ -25,7 +25,7 @@ Data Health tab renders empty.
 generated label (each one is a place where the demo shows `Policy 3` instead of something that reads
 like the real thing — it is safe, just poor), and every string that passed through verbatim as
 product vocabulary. **Read the second list.** It is the one place where a real string could survive,
-and it is short enough to check by eye — currently 118 entries, all Microsoft platform terms, UI enum
+and it is short enough to check by eye — currently 142 entries, all Microsoft platform terms, UI enum
 tokens and Graph resource paths.
 
 ## Re-syncing after the private app changes

@@ -87,9 +87,7 @@ def devices_per_user(rows: list, people: dict) -> list:
 _BETA_REGS = "https://graph.microsoft.com/beta/deviceAppManagement/managedAppRegistrations"
 
 _ENFORCE_HOLD = None
-_ENFORCE_PLAN = {"noticeSent": "2026-01-05", "enforceOn": "2026-01-20",
-                 "policy": "CA11 - Require app protection for mobile", "ref": "",
-                 "missingAtNotice": 12}
+_ENFORCE_PLAN = None
 _WARN_DAYS_BEFORE = 7
 
 
@@ -309,7 +307,7 @@ async def fetch() -> dict:
                "그 기기들이 지금 관리 앱 안에 회사 데이터를 들고 있습니다."))
     if people and missing:
         findings.append(finding(
-            "med" if len(missing) > len(people) * 0.25 else "low",
+            "info",
             en=f"{len(missing)} of {len(people)} targeted people have no app registration. "
                "⛔ This number cannot tell 'has not installed yet' apart from 'the broker app is "
                "missing or the device failed attestation' - Graph does not expose the difference. "
@@ -322,7 +320,7 @@ async def fetch() -> dict:
                "아닙니다 — 그건 '기기 ID 없음' 입니다."))
     if stale:
         findings.append(finding(
-            "low",
+            "info",
             en=f"{stale} registration(s) have not checked in for {_STALE_DAYS}+ days. Policy changes "
                "do not reach an app that never checks in.",
             ko=f"등록 {stale}건이 {_STALE_DAYS}일 이상 체크인하지 않았습니다. "

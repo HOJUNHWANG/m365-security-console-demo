@@ -16,6 +16,8 @@ const UPSTREAM_GAPS = [
   'in CA-Pilot-Users',
   'med', 'high', 'low', 'informational',
   'complete',
+  'no platform condition set',
+  'identifiers stripped',
 ];
 const UPSTREAM_LITERALS = [
   'Microsoft-side',
